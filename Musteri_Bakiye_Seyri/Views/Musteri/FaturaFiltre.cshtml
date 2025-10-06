@@ -1,0 +1,59 @@
+﻿@model MusteriFaturaFiltreViewModel
+
+<h3>Fatura Filtreleme</h3>
+
+<form asp-action="FaturaFiltre" method="post" class="mb-3">
+    <div class="form-group">
+        <label>Müşteri Seç:</label>
+        <select asp-for="SecilenMusteriId" asp-items="Model.MusteriListesi" class="form-control">
+            <option value=""> Seçiniz </option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Fatura Tarihi:</label>
+        <input asp-for="BaslangicTarihi" type="date" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Ödeme Tarihi:</label>
+        <input asp-for="BitisTarihi" type="date" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-2">Filtrele</button>
+</form>
+
+@if (Model.Faturalar != null && Model.Faturalar.Any())
+{
+    <h4>Fatura Sonuçları:</h4>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Fatura No</th>
+                <th>Fatura Tarihi</th>
+                <th>Ödeme Tarihi</th>
+                <th>Tutar</th>
+                <th>Müşteri</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var fatura in Model.Faturalar)
+            {
+                <tr>
+                    <td>@fatura.ID</td>
+                    <td>@fatura.FATURA_TARIHI.ToShortDateString()</td>
+                    <td>@fatura.ODEME_TARIHI.ToShortDateString()</td>
+                    <td>@fatura.FATURA_TUTARI ₺</td>
+                    <td>@fatura.musteri_tanım_table.UNVAN</td>
+                </tr>
+            }
+        </tbody>
+        @if (Model.EnYuksekOdemeTarihi.HasValue)
+        {
+        <div class="alert alert-info">
+        <strong>En Yüksek Ödeme Günü:</strong> @Model.EnYuksekOdemeTarihi.Value.ToShortDateString() <br />
+        <strong>Toplam Ödeme:</strong> @Model.EnYuksekOdemeTutari ₺
+        </div>
+        }
+    </table>
+}
